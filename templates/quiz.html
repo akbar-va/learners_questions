@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}Question {{ question_number }} - Learner's Driving Test{% endblock %}
+
+{% block content %}
+<div class="card">
+  <div class="progress-wrap">
+    <div class="progress-meta">
+      <span>Question {{ question_number }} of {{ total_questions }}</span>
+      <span>{{ progress_percent }}%</span>
+    </div>
+    <div class="progress-bar">
+      <div class="progress-fill" style="width: {{ progress_percent }}%;"></div>
+    </div>
+  </div>
+
+  <span class="badge">{{ question.category }}</span>
+  <h2>{{ question.question }}</h2>
+
+  {% if error %}
+  <div class="alert alert-danger">{{ error }}</div>
+  {% endif %}
+
+  <form method="post" action="{{ url_for('quiz') }}">
+    <div class="options">
+      {% for option in question.options %}
+        {% set opt_idx = loop.index0 %}
+        {% set extra_class = "" %}
+        {% if feedback %}
+          {% if opt_idx == question.correct_index %}
+            {% set extra_class = "correct" %}
+          {% elif opt_idx == feedback.selected_index and not feedback.is_correct %}
+            {% set extra_class = "wrong" %}
+          {% endif %}
+        {% endif %}
+        <label class="option-card {{ extra_class }}">
+          <input
+            type="radio"
+            name="option"
+            value="{{ opt_idx }}"
+            {% if feedback and opt_idx == feedback.selected_index %}checked{% endif %}
+            {% if feedback %}disabled{% endif %}
+          />
+          <span>{{ option }}</span>
+        </label>
+      {% endfor %}
+    </div>
+
+    {% if feedback %}
+      <div class="alert {{ 'alert-success' if feedback.is_correct else 'alert-danger' }}">
+        <strong>{{ 'Correct!' if feedback.is_correct else 'Incorrect.' }}</strong>
+        {{ question.explanation }}
+      </div>
+      <button type="submit" name="action" value="next" class="btn btn-primary">
+        {{ 'See Results' if is_last else 'Next Question' }}
+      </button>
+    {% else %}
+      <button type="submit" name="action" value="submit" class="btn btn-primary">
+        Submit Answer
+      </button>
+    {% endif %}
+  </form>
+</div>
+{% endblock %}

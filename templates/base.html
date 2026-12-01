@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{% block title %}Learner's Driving Test Quiz{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="{{ url_for('index') }}">Driving Test Practice Quiz</a>
+        <a class="btn btn-secondary" href="{{ url_for('reset') }}">Restart</a>
+      </div>
+    </header>
+
+    <main class="container">
+      {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+      Learner's Driving Test Practice &bull; Study Road Signs, Traffic Rules &amp; Safe Driving
+    </footer>
+  </body>
+</html>

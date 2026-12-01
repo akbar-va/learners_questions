@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}Results - Learner's Driving Test{% endblock %}
+
+{% block content %}
+<div class="card">
+  <div class="score-box">
+    <span class="status-pill {{ 'status-pass' if passed else 'status-fail' }}">
+      {{ 'PASSED' if passed else 'NEEDS PRACTICE' }}
+    </span>
+    <div class="score-number">{{ score }} / {{ total }} ({{ percentage }}%)</div>
+    <p class="subtitle" style="margin-bottom: 0;">
+      Category: <strong>{{ category }}</strong> &bull; Passing score: {{ pass_percentage }}%
+    </p>
+  </div>
+
+  <h2>Answer Review</h2>
+  {% for item in review %}
+  <div class="review-item">
+    <span class="badge">{{ item.category }}</span>
+    <h3>{{ loop.index }}. {{ item.question }}</h3>
+    <p>
+      <strong>Your answer:</strong>
+      {% if item.user_index is not none %}
+        <span style="color: {{ '#065f46' if item.is_correct else '#991b1b' }};">
+          {{ item.options[item.user_index] }}
+        </span>
+      {% else %}
+        <em>Not answered</em>
+      {% endif %}
+    </p>
+    {% if not item.is_correct %}
+    <p>
+      <strong>Correct answer:</strong>
+      <span style="color: #065f46;">{{ item.options[item.correct_index] }}</span>
+    </p>
+    {% endif %}
+    <p class="subtitle" style="margin-bottom: 0;">{{ item.explanation }}</p>
+  </div>
+  {% endfor %}
+
+  <div style="margin-top: 1.5rem;">
+    <a href="{{ url_for('reset') }}" class="btn btn-primary">Take Another Quiz</a>
+  </div>
+</div>
+{% endblock %}

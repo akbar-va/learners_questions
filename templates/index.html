@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}Start Quiz - Learner's Driving Test{% endblock %}
+
+{% block content %}
+<div class="card">
+  <h1>Learner's Driving Test Quiz</h1>
+  <p class="subtitle">
+    Test your knowledge of road signs, right-of-way rules, and safe driving practices.
+    Score at least <strong>{{ pass_percentage }}%</strong> to pass.
+  </p>
+
+  <form action="{{ url_for('start_quiz') }}" method="post">
+    <div class="form-group">
+      <label for="category">Topic Category</label>
+      <select id="category" name="category">
+        {% for cat in categories %}
+        <option value="{{ cat }}">{{ cat }} ({{ category_counts[cat] }} questions)</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="count">Number of Questions</label>
+      <select id="count" name="count">
+        <option value="5">5 Questions (Quick Practice)</option>
+        <option value="10" selected>10 Questions (Standard)</option>
+        <option value="15">15 Questions (Full Bank)</option>
+      </select>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Start Practice Test</button>
+  </form>
+</div>
+{% endblock %}
